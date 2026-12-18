@@ -98,7 +98,8 @@ function renderStep(step) {
   $("#saved").hidden = step !== "saved";
   $("#exerciseTitle").textContent = {active:"杠铃卧推",confirm:"核对本组",saved:"本组已保存"}[step];
   $(".watchLabel").textContent = {active:"杠铃卧推",confirm:"核对本组",saved:"组间休息"}[step];
-  $("#hint").textContent = {active:"交互演示 · 使用模拟训练数据",confirm:"调整实际重量和次数，然后保存本组",saved:"已记录第 2 组 · 点按「组表」查看记录"}[step];
+  $("#hint").textContent = {active:"交互演示 · 使用模拟训练数据",confirm:"调整实际重量和次数，然后保存本组",saved:"第 2 组已记录"}[step];
+  $("#seeAnalysis").hidden = step !== "saved";
   $("#group").textContent = step === "saved" ? "休息中" : "第 2 / 3 组";
   $("#try").innerHTML = step === "active" ? icon("Play")+" 试练一组" : icon("RotateCcw")+" 重新演示";
   setMode("focus");
@@ -125,65 +126,64 @@ for (const topic of all(".topics button")) {
     if (innerWidth<=760) $(".showroom").scrollIntoView({block:"nearest"});
   };
 }
-const selected = new Set();
-const normalize = value => value.toLowerCase().replace(/\s/g,"");
-const query = $("#query");
-const results = $("#results");
-const favorites = ["杠铃平板卧推","腿举","上斜史密斯机卧推","绳索面拉"];
-function rank(name) {
-  const index = favorites.indexOf(name);
-  return index<0 ? favorites.length : index;
-}
-const catalog = exercises.slice().sort(([a],[b]) => rank(a)-rank(b));
-function showSelection() {
-  $("#clear").disabled = !selected.size;
-  $("#picked").textContent = selected.size ? "已选 "+selected.size+" 个 · "+[...selected].join("、") : "点按动作，加入示例计划";
-  $("#picked").title = $("#picked").textContent;
-}
-function showResults() {
-  const q=normalize(query.value);
-  const matching = (term) => normalize(term).includes(q);
-  const rows=catalog.filter(row=>row.some(matching));
-  if (!q) rows.sort(([a],[b])=>Number(selected.has(b))-Number(selected.has(a)));
-  $("#count").textContent = rows.length+" 个动作";
-  const fragment = document.createDocumentFragment();
-  for(const [name,...aliases] of rows) {
-    const button = document.createElement("button");
-    const title = document.createElement("strong");
-    const subtitle = document.createElement("small");
-    title.textContent = name;
-    subtitle.textContent = aliases.sort((a,b)=>Number(matching(b))-Number(matching(a))).slice(0,3).join(" · ");
-    button.append(title,subtitle);
-    function mark() {
-      pressed(button,selected.has(name));
-      button.querySelector("svg")?.remove();
-      button.insertAdjacentHTML("beforeend",icon(selected.has(name)?"CircleCheck":"Plus"));
-    }
-    button.onclick = () => {
-      if(selected.has(name)) selected.delete(name);
-      else selected.add(name);
-      mark();
-      showSelection();
-    };
-    mark();
-    fragment.append(button);
-  }
-  if(!rows.length) {
-    const message=document.createElement("p");
-    message.textContent="没有匹配的动作，换个名称试试。";
-    fragment.append(message);
-  }
-  results.replaceChildren(fragment);
-  results.scrollTop=0;
-  showSelection();
-}
-query.oninput = showResults;
-for(const example of all(".examples button")) example.onclick = () => {
-  query.value = example.textContent;
-  showResults();
+const analysisTab = $('[aria-controls="analysis"]');
+for (const link of all('a[href="#features"]')) link.onclick = () => {
+  if ($("#analysis").hidden) analysisTab.click();
 };
-$("#clear").onclick = () => { selected.clear(); query.value=""; showResults(); };
-showResults();
+
+// Independent, fictional sets. The demo never evaluates the visitor's inputs.
+const examples = [
+  {
+    reps:8, feeling:"还剩 2 次余力", color:"#6250d9", tint:"#efedff",
+    bpm:[142,141,139,135,130,126,123,120,118,115,113,112,110],
+    decision:"保持 60 千克 × 8 次",
+    reason:"完成了计划的 8 次，还有余力，心率回落也和平时接近。休息后确认状态，再按原计划练。"
+  },
+  {
+    reps:8, feeling:"还剩 2 次余力", color:"#bc481f", tint:"#fff0e6",
+    bpm:[166,165,163,160,156,153,150,147,145,142,140,138,136],
+    decision:"多休息一会儿，先别加重",
+    reason:"同样完成 8 次，这组结束时的心率比平时高了 22 次/分。先休息，等呼吸平稳后再确认感受。"
+  },
+  {
+    reps:8, feeling:"最后一次吃力", color:"#a34187", tint:"#fcecf7",
+    bpm:[144,144,142,143,141,139,138,137,137,135,134,133,132],
+    decision:"再等等，别急着开下一组",
+    reason:"这一分钟心率只降了 12 次/分，平时能降 30 次/分。最后一次也很吃力，休息计时结束后可以再多等一会儿。"
+  },
+  {
+    reps:6, feeling:"已力竭", color:"#136c78", tint:"#e3f5f5",
+    bpm:[143,140,137,132,127,123,119,115,112,111,109,108,107],
+    decision:"暂停，重新确认下一组重量",
+    reason:"心率回落了，但第 6 次就已力竭，没完成计划的 8 次。先休息，再决定减轻重量还是结束卧推。"
+  }
+];
+const scenarios = all(".scenarios button");
+const y = bpm => 8 + (168 - bpm) * 1.32;
+const line = samples => samples.map((bpm,i) => (i ? "L" : "M") + (6+i*29) + " " + y(bpm)).join(" ");
+$("#typical").setAttribute("d",line([144,144,142,139,136,132,129,125,123,121,118,116,114]));
+function showAnalysis(index) {
+  const sample = examples[index];
+  scenarios.forEach((button,i) => pressed(button,i===index));
+  const style = $("#analysis").style;
+  style.setProperty("--tone",sample.color);
+  style.setProperty("--tint",sample.tint);
+  $("#performed").textContent = "卧推 · 60 千克 × "+sample.reps+" 次";
+  $("#feeling").textContent = sample.feeling;
+  const end = sample.bpm[sample.bpm.length-1];
+  $("#range").textContent = sample.bpm[0]+" → "+end;
+  const path = line(sample.bpm);
+  $("#curve").setAttribute("d",path);
+  $("#area").setAttribute("d",path+"L354 96H6Z");
+  $("#last").setAttribute("cy",y(end));
+  $("#decision").textContent = sample.decision;
+  $("#explanation").textContent = sample.reason;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $("#curve").animate([{strokeDasharray:"0 1"},{strokeDasharray:"1 1"}],{duration:480,easing:"ease-out"});
+  }
+}
+scenarios.forEach((button,i) => button.onclick = () => showAnalysis(i));
+showAnalysis(0);
 
 const workouts=[[7,6,5],[7,7,6],[8,7,7],[8,8,8]];
 const totals=workouts.map(sets=>sets.reduce((a,b)=>a+b,0));

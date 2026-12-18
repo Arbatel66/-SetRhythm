@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>组律SetRhythm · 力量训练记录与复盘</title>
-  <meta name="description" content="在 iPhone 上安排计划、记录每一组，用 Apple Watch 看心率与休息时间。试练一组卧推，搜索 642 个动作，看看组律如何帮你回顾训练。">
+  <meta name="description" content="在 iPhone 上安排计划、记录每一组，用 Apple Watch 看心率与休息时间。试练一组卧推，切换四种心率与感受，看看组律如何解释下一组建议。">
   <meta name="theme-color" content="#f8f8fd">
   <meta property="og:title" content="组律SetRhythm · 每一组，都有节奏。">
   <meta property="og:description" content="用 iPhone 和 Apple Watch 记录力量训练。打开网页就能试练一组。">
@@ -15,9 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://arbatel66.github.io/-SetRhythm/">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="assets/exercises.js"></script>
-  <script defer src="demo.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="demo.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -41,7 +40,6 @@
 <symbol id="Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
 <symbol id="RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-<symbol id="Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
 <symbol id="CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
 <symbol id="ChartNoAxesColumn" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol>
 <symbol id="Sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
@@ -112,26 +110,54 @@
             </div></div>
           </div>
         </div>
-        <p class="caption" aria-live="polite" id="hint">交互演示 · 使用模拟训练数据</p>
+        <p class="caption"><span aria-live="polite" id="hint">交互演示 · 使用模拟训练数据</span> <a hidden id="seeAnalysis" href="#features">看看组间分析示例 →</a></p>
       </div>
     </div>
   </section>
   <section id="features" class="wrap features">
     <div class="sectionCopy">
-      <h2>从选动作，<br>到看懂进步。</h2>
+      <h2>下一组，<br>怎么练？</h2>
       <div class="topics" role="group" aria-label="切换功能示例">
-        <button aria-pressed="true" aria-controls="catalog"><svg class="i" aria-hidden="true"><use href="#Search"/></svg> <span>用熟悉的叫法找动作<small>搜“倒蹬”，也能找到腿举。试试你在健身房里常用的名字。</small></span><svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
+        <button aria-pressed="true" aria-controls="analysis"><svg class="i" aria-hidden="true"><use href="#Activity"/></svg> <span>看懂组间心率<small>切换四种训练状态，看看组律怎样结合心率、完成次数和你的感受，给出下一组建议。</small></span><svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
         <button aria-pressed="false" aria-controls="progress"><svg class="i" aria-hidden="true"><use href="#ChartNoAxesColumn"/></svg> <span>对照上次的表现<small>按动作查看每一组的重量和次数，看看同样的重量多做了几次。</small></span><svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
         <button aria-pressed="false" aria-controls="coach"><svg class="i" aria-hidden="true"><use href="#Sparkles"/></svg> <span>问问 AI 教练<small>授权后，可以用日常说法查询已同步的训练记录，也可以接着追问。</small></span><svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
       </div>
     </div>
     <div class="showroom">
-      <div class="panel" id="catalog">
-        <div class="line"><h3>选择动作</h3><small id="count" aria-live="polite">642 个动作</small></div>
-        <label class="search"><svg class="i" aria-hidden="true"><use href="#Search"/></svg> <input id="query" aria-label="搜索动作或别名" placeholder="搜索动作或别名" type="search" maxlength="80" autocomplete="off"></label>
-        <div class="examples"><button>倒蹬机</button><button>大剪刀</button><button>夹腿机</button></div>
-        <div class="results" id="results" tabindex="0" aria-label="动作搜索结果"></div>
-        <div class="line selected"><span id="picked" aria-live="polite">点按动作，加入示例计划</span><button id="clear">清空</button></div>
+      <div class="panel" id="analysis">
+        <div class="line"><h3>AI 组间分析</h3><small>预设示例 · 模拟数据</small></div>
+        <div class="scenarios" role="group" aria-label="选择本组状态">
+          <button aria-pressed="true">心率平稳</button>
+          <button aria-pressed="false">心率偏高</button>
+          <button aria-pressed="false">回落较慢</button>
+          <button aria-pressed="false">本组力竭</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="effort"><strong id="performed"></strong><span id="feeling"></span></div>
+          <div class="pulse-data">
+            <span><svg class="i" aria-hidden="true"><use href="#Heart"/></svg><b id="range"></b> 次/分</span>
+            <small>平时同负荷</small>
+          </div>
+          <svg class="trace" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="fade" x2="0" y2="1">
+              <stop stop-color="currentColor" stop-opacity=".24"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity=".01"/>
+            </linearGradient></defs>
+            <path d="M6 20H354M6 53H354M6 86H354" stroke="#eae8f2" stroke-dasharray="2 4"/>
+            <path id="area" fill="url(#fade)"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path id="typical" stroke="#9996b2" stroke-width="2" stroke-dasharray="4 6"/>
+              <path id="curve" stroke="currentColor" stroke-width="3.5" pathLength="1"/>
+            </g>
+            <circle id="last" cx="354" r="4.5" fill="currentColor" stroke="white" stroke-width="2"/>
+          </svg>
+          <div class="timeline"><span>本组结束</span><span>30 秒</span><span>60 秒</span></div>
+          <div class="advice">
+            <small><svg class="i" aria-hidden="true"><use href="#Sparkles"/></svg> 下一组建议</small>
+            <strong id="decision"></strong>
+            <p id="explanation"></p>
+          </div>
+        </div>
       </div>
       <div class="panel" id="progress" hidden>
         <div class="line"><h3>杠铃卧推</h3><small>训练历史示例</small></div>
@@ -151,8 +177,9 @@
     <div>
       <details><summary>只有 iPhone，也可以用吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>可以。创建计划、记录每一组、查看训练历史都能在 iPhone 上完成。配对 Apple Watch 并授权后，还能在训练中查看心率和活动能量。</p></details>
       <details><summary>健身房里信号差，会丢记录吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>已登录并加载好计划后，组律会先在手机上保存训练记录，网络恢复后再尝试同步。离线时也可以查看手机上已有的记录。</p></details>
+      <details><summary>心率降下来了，就能加重吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>单凭心率无法判断能否加重。组律用心率变化辅助判断是否多休息，结合完成次数、实际重量、主观感受和可比历史给出下一组建议。AI 帮你理解建议的依据，是否继续由你决定。</p></details>
       <details><summary>训练数据会发送给 AI 吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>AI 数据共享默认关闭。开启后，组律会按功能需要发送相关信息给模型服务商。你可以在设置里撤回授权，继续记录训练和查看已保存的历史。<a href="https://setrhythm.cn/privacy.html">查看隐私政策</a></p></details>
-      <details><summary>网页上的训练会记到我的账户里吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>这里使用模拟数据，心率、计时和教练问答仅作体验。页面无需登录，刷新后示例会重置。</p></details>
+      <details><summary>网页上的训练会记到我的账户里吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>网页使用模拟数据，组间分析和教练问答都是预设示例。这里不会读取你的心率或调用 AI。页面无需登录，刷新后示例会重置。</p></details>
     </div>
   </section>
   <section id="contact" class="wrap invite">
