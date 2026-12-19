@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://arbatel66.github.io/-SetRhythm/">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="demo.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="demo.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -74,6 +74,11 @@
               <div class="status" aria-hidden="true"><b>9:41</b><span></span><svg class="i" aria-hidden="true"><use href="#Signal"/></svg> <svg class="i" aria-hidden="true"><use href="#Wifi"/></svg> <svg class="i" aria-hidden="true"><use href="#BatteryFull"/></svg></div>
               <div class="phoneTitle"><span><svg class="i" aria-hidden="true"><use href="#ChevronDown"/></svg></span><strong>胸部训练</strong><span>···</span></div>
               <div class="modes" role="group" aria-label="切换训练视图"><button data-mode="focus" aria-pressed="true">专注</button><button data-mode="sets" aria-pressed="false">组表</button></div>
+              <div class="setContext">
+                <b>杠铃卧推</b>
+                <span>上一组 60 kg × 8 次</span>
+                <span>本组目标 8 次</span>
+              </div>
               <div id="focus">
                 <div class="pulse"><div class="ring"></div><svg class="i" aria-hidden="true"><use href="#Heart"/></svg><b class="bpm">128</b><small>次/分</small></div>
                 <div class="telemetry"><span><svg class="i" aria-hidden="true"><use href="#Timer"/></svg> <b class="elapsed">18:32</b></span><span><svg class="i" aria-hidden="true"><use href="#Flame"/></svg> 96 千卡</span></div>
@@ -84,6 +89,7 @@
               </div>
               <div class="exercise">
                 <div class="line"><b id="exerciseTitle">杠铃卧推</b><span id="group">第 2 / 3 组</span></div>
+                <button id="backToReport" class="finish" hidden>查看下一组建议</button>
                 <div id="working">
                   <div class="values"><div><b>60</b> 千克</div><div><b>8</b> 次</div></div>
                   <button class="finish" data-action="advance"><svg class="i" aria-hidden="true"><use href="#Check"/></svg> <span>结束本组</span></button>
@@ -91,11 +97,29 @@
                 <div id="confirm" hidden>
                   <div class="stepper" data-field="weight"><button aria-label="减轻 2.5 千克"><svg class="i" aria-hidden="true"><use href="#Minus"/></svg></button><output>60 千克</output><button aria-label="增加 2.5 千克"><svg class="i" aria-hidden="true"><use href="#Plus"/></svg></button></div>
                   <div class="stepper" data-field="reps"><button aria-label="减少一次"><svg class="i" aria-hidden="true"><use href="#Minus"/></svg></button><output>8 次</output><button aria-label="增加一次"><svg class="i" aria-hidden="true"><use href="#Plus"/></svg></button></div>
+                  <div class="stateLabel">模拟本组状态</div>
+                  <div class="choices" role="group" aria-label="模拟本组状态">
+                    <button aria-pressed="true">心率平稳</button><button aria-pressed="false">心率偏高</button>
+                    <button aria-pressed="false">回落较慢</button><button aria-pressed="false">本组力竭</button>
+                  </div>
                   <button class="finish" data-action="advance"><svg class="i" aria-hidden="true"><use href="#Check"/></svg> <span>保存本组</span></button>
                 </div>
-                <div id="saved" hidden>
-                  <p></p><button class="finish" data-action="reset"><svg class="i" aria-hidden="true"><use href="#RotateCcw"/></svg> 再试一次</button>
+              </div>
+              <div id="saved" hidden>
+                <div class="facts">
+                  <div class="line"><b>卧推 · 第 2 组</b><span>已保存</span></div>
+                  <p></p>
+                  <div class="line"><span id="effort"></span><span id="recovery"></span></div>
                 </div>
+                <div class="next" aria-live="polite">
+                  <div class="line"><b>下一组建议</b><span>模拟</span></div>
+                  <strong id="target"></strong>
+                  <b id="action"></b>
+                  <div class="rest line"><span>参考休息</span><b>120 秒</b></div>
+                  <p id="why"></p>
+                </div>
+                <a class="finish" id="seeAnalysis" href="#analysis">查看本组分析 <svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></a>
+                <button id="edit">重新调整</button>
               </div>
               <div class="homeBar"></div>
             </div>
@@ -110,7 +134,7 @@
             </div></div>
           </div>
         </div>
-        <p class="caption"><span aria-live="polite" id="hint">交互演示 · 使用模拟训练数据</span> <a hidden id="seeAnalysis" href="#features">看看组间分析示例 →</a></p>
+        <p class="caption"><span aria-live="polite" id="hint">交互演示 · 使用模拟训练数据</span></p>
       </div>
     </div>
   </section>
@@ -125,7 +149,7 @@
     </div>
     <div class="showroom">
       <div class="panel" id="analysis">
-        <div class="line"><h3>AI 组间分析</h3><small>预设示例 · 模拟数据</small></div>
+        <div class="line"><h3>AI 组间分析</h3><small id="reportLabel">试练示例 · 模拟数据</small></div>
         <div class="scenarios" role="group" aria-label="选择本组状态">
           <button aria-pressed="true">心率平稳</button>
           <button aria-pressed="false">心率偏高</button>
@@ -136,7 +160,7 @@
           <div class="effort"><strong id="performed"></strong><span id="feeling"></span></div>
           <div class="pulse-data">
             <span><svg class="i" aria-hidden="true"><use href="#Heart"/></svg><b id="range"></b> 次/分</span>
-            <small>平时同负荷</small>
+            <small>同负荷对照</small>
           </div>
           <svg class="trace" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="fade" x2="0" y2="1">
@@ -156,8 +180,10 @@
             <small><svg class="i" aria-hidden="true"><use href="#Sparkles"/></svg> 下一组建议</small>
             <strong id="decision"></strong>
             <p id="explanation"></p>
+            <div class="reportRest">参考休息 120 秒 · 继续前请确认感受</div>
           </div>
         </div>
+        <button id="adjust">调整本组重量和次数 <svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
       </div>
       <div class="panel" id="progress" hidden>
         <div class="line"><h3>杠铃卧推</h3><small>训练历史示例</small></div>
@@ -179,7 +205,7 @@
       <details><summary>健身房里信号差，会丢记录吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>已登录并加载好计划后，组律会先在手机上保存训练记录，网络恢复后再尝试同步。离线时也可以查看手机上已有的记录。</p></details>
       <details><summary>心率降下来了，就能加重吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>单凭心率无法判断能否加重。组律用心率变化辅助判断是否多休息，结合完成次数、实际重量、主观感受和可比历史给出下一组建议。AI 帮你理解建议的依据，是否继续由你决定。</p></details>
       <details><summary>训练数据会发送给 AI 吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>AI 数据共享默认关闭。开启后，组律会按功能需要发送相关信息给模型服务商。你可以在设置里撤回授权，继续记录训练和查看已保存的历史。<a href="https://setrhythm.cn/privacy.html">查看隐私政策</a></p></details>
-      <details><summary>网页上的训练会记到我的账户里吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>网页使用模拟数据，组间分析和教练问答都是预设示例。这里不会读取你的心率或调用 AI。页面无需登录，刷新后示例会重置。</p></details>
+      <details><summary>网页上的训练会记到我的账户里吗？<svg class="i" aria-hidden="true"><use href="#Plus"/></svg></summary><p>网页只在当前页面按试练记录和模拟状态展示示例建议。心率曲线与教练问答为预设内容，不读取你的心率，也不调用 AI。页面无需登录，刷新后示例会重置。</p></details>
     </div>
   </section>
   <section id="contact" class="wrap invite">
